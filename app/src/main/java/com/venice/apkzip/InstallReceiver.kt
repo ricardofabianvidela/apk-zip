@@ -81,7 +81,7 @@ object Instalador {
 
             instalador.openSession(id).use { sesion ->
                 archivos.forEach { archivo ->
-                    sesion.openWrite(archivo.name).use { salida ->
+                    sesion.openWrite(archivo.name, 0L, archivo.length()).use { salida ->
                         archivo.inputStream().use { it.copyTo(salida) }
                     }
                 }
